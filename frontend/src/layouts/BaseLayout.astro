@@ -1,0 +1,40 @@
+---
+const { title = 'Portal' } = Astro.props;
+---
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <style>
+    body { margin:0; font-family:sans-serif; }
+    header { background:#0d47a1; color:#fff; padding:10px; display:flex; justify-content:space-between; align-items:center; }
+    #sidebar { width:200px; background:#e3f2fd; height:100vh; padding-top:20px; position:fixed; }
+    #sidebar a { display:block; padding:10px 20px; color:#000; text-decoration:none; }
+    #sidebar a:hover { background:#bbdefb; }
+    main { margin-left:200px; padding:20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>Universidad José Antonio Páez - Sede San Diego</div>
+    <button id="logout">Salir</button>
+  </header>
+  <div id="sidebar">
+    <a href="/home">Inicio</a>
+    <a href="/pagos">Registrar Pago</a>
+    <a href="/horario">Horario Personal</a>
+    <a href="/carnet">Carnet Institucional</a>
+    <a href="/actualizar">Actualizar Datos del Usuario</a>
+  </div>
+  <main>
+    <slot />
+  </main>
+  <script>
+    document.getElementById('logout').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = '/';
+    });
+  </script>
+</body>
+</html>

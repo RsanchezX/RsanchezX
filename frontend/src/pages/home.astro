@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Inicio">
+  <h2>Bienvenido, <span id="userName"></span></h2>
+  <p>Utiliza el menú para navegar.</p>
+  <script>
+    document.getElementById('userName').textContent = localStorage.getItem('username') || '';
+  </script>
+</BaseLayout>

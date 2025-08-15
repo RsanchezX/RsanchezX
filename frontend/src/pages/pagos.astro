@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Pagos">
+  <h2>Registrar Pago</h2>
+  <table border="1" id="pagos">
+    <thead><tr><th>Descripción</th><th>Monto</th><th>Estado</th><th>Acción</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <script>
+    async function cargar(){
+      const res = await fetch('http://payments:4002/pending');
+      const data = await res.json();
+      const body = document.querySelector('#pagos tbody');
+      body.innerHTML='';
+      data.forEach(p=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${p.desc}</td><td>${p.amount}</td><td>${p.status}</td><td><button ${p.status==='Pagado'?'disabled':''}>Pagar</button></td>`;
+        tr.querySelector('button').onclick=async()=>{
+          const ok=confirm('Simular pago?');
+          if(ok){
+            await fetch('http://payments:4002/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id})});
+            cargar();
+          }
+        };
+        body.appendChild(tr);
+      });
+    }
+    cargar();
+  </script>
+</BaseLayout>

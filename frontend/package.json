@@ -1,0 +1,14 @@
+{
+  "name": "portal-u",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "echo 'No tests'"
+  },
+  "dependencies": {
+    "astro": "^4.0.0"
+  }
+}

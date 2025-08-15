@@ -1,0 +1,45 @@
+---
+---
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingreso</title>
+  <style>
+    body { margin:0; font-family:sans-serif; background:url('/imagenes/fondo.jpg') no-repeat center center fixed; background-size:cover; }
+    .login { background:rgba(255,255,255,0.9); width:300px; margin:100px auto; padding:20px; border-radius:8px; }
+    label { display:block; margin-top:10px; }
+    button { margin-top:10px; width:100%; }
+  </style>
+</head>
+<body>
+  <div class="login">
+    <h2>Ingresar</h2>
+    <form id="loginForm">
+      <label>Usuario<input type="text" id="user" required/></label>
+      <label>Contraseña<input type="password" id="pass" required/></label>
+      <button type="submit">Ingresar</button>
+    </form>
+  </div>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('user').value;
+      const password = document.getElementById('pass').value;
+      const res = await fetch('http://auth:4000/login', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      if(res.ok){
+        const data = await res.json();
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('username', username);
+        window.location.href = '/home';
+      } else {
+        alert('Credenciales inválidas');
+      }
+    });
+  </script>
+</body>
+</html>
