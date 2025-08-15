@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Horario">
+  <h2>Horario Personal</h2>
+  <table border="1" id="tabla">
+    <thead>
+      <tr><th>Día</th><th>Hora</th><th>Materia</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <h3>Agregar / Modificar</h3>
+  <form id="formHorario">
+    <label>Día<input id="dia" required/></label>
+    <label>Hora<input id="hora" required/></label>
+    <label>Materia<input id="materia" required/></label>
+    <button type="submit">Guardar</button>
+  </form>
+  <script>
+    async function cargar(){
+      const res = await fetch('http://schedule:4001/entries');
+      const data = await res.json();
+      const body = document.querySelector('#tabla tbody');
+      body.innerHTML='';
+      data.forEach((e,i)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${e.day}</td><td>${e.time}</td><td>${e.subject}</td>`;
+        tr.onclick = () => {
+          document.getElementById('dia').value=e.day;
+          document.getElementById('hora').value=e.time;
+          document.getElementById('materia').value=e.subject;
+        };
+        body.appendChild(tr);
+      });
+    }
+    document.getElementById('formHorario').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const entry={day:dia.value,time:hora.value,subject:materia.value};
+      await fetch('http://schedule:4001/entries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
+      cargar();
+    });
+    cargar();
+  </script>
+</BaseLayout>

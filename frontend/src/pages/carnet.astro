@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Carnet">
+  <h2>Carnet Institucional</h2>
+  <div id="card"></div>
+  <form id="fotoForm">
+    <label>Subir foto<input type="file" id="foto" accept="image/*"/></label>
+    <button type="submit">Actualizar Foto</button>
+  </form>
+  <script>
+    async function cargar(){
+      const res = await fetch('http://auth:4000/info');
+      const u = await res.json();
+      const card=document.getElementById('card');
+      card.innerHTML=`<p>${u.username}</p><img src="${u.photo||''}" width="120"/>`;
+    }
+    document.getElementById('fotoForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const file=document.getElementById('foto').files[0];
+      if(!file) return;
+      const base64 = await new Promise((res)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(file); });
+      await fetch('http://auth:4000/photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({img:base64})});
+      cargar();
+    });
+    cargar();
+  </script>
+</BaseLayout>

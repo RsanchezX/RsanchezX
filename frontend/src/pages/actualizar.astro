@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Actualizar">
+  <h2>Actualizar Nombre de Usuario</h2>
+  <form id="formName">
+    <label>Nuevo Nombre<input id="nuevo" required/></label>
+    <button type="submit">Guardar</button>
+  </form>
+  <script>
+    document.getElementById('formName').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const n=document.getElementById('nuevo').value;
+      localStorage.setItem('username',n);
+      alert('Nombre actualizado en localStorage');
+    });
+  </script>
+</BaseLayout>

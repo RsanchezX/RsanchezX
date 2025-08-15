@@ -1,0 +1,22 @@
+version: '3'
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - auth
+      - schedule
+      - payments
+  auth:
+    build: ./services/auth
+    ports:
+      - "4000:4000"
+  schedule:
+    build: ./services/schedule
+    ports:
+      - "4001:4001"
+  payments:
+    build: ./services/payments
+    ports:
+      - "4002:4002"
